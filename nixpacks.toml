@@ -1,0 +1,11 @@
+[variables]
+RAILS_ENV = "production"
+RACK_ENV = "production"
+NODE_ENV = "production"
+NIXPACKS_RUBY_VERSION = "4.0.2"
+
+[phases.build]
+cmds = ["bundle exec rails assets:precompile"]
+
+[start]
+cmd = "bundle exec puma -C config/puma.rb"

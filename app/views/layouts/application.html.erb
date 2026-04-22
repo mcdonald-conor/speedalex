@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <% page_title = content_for(:title) || "Alex Speed | Systems Engineer" %>
+    <% page_description = content_for(:meta_description) || "Personal website for Alex Speed, a systems engineer at Leonardo focused on integration, verification, certification, and engineering investigations." %>
+    <% page_image = content_for(:meta_image) || image_url("avatar.png") %>
+    <% app_url = ENV.fetch("APP_URL", Rails.env.production? ? "https://speedalex.com" : request.base_url) %>
+    <% request_path = request.path == "/" ? "" : request.path %>
+    <% page_url = content_for(:meta_url) || "#{app_url}#{request_path}" %>
+
+    <title><%= page_title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Alex Speed">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="<%= page_description %>">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="<%= page_url %>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Alex Speed">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:url" content="<%= page_url %>">
+    <meta property="og:image" content="<%= page_image %>">
+    <meta property="og:image:alt" content="Portrait of Alex Speed">
+    <meta property="og:image:width" content="792">
+    <meta property="og:image:height" content="816">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= page_title %>">
+    <meta name="twitter:description" content="<%= page_description %>">
+    <meta name="twitter:image" content="<%= page_image %>">
+    <meta name="theme-color" content="#020617">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="mask-icon" href="/icon.svg" color="#020617">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-[linear-gradient(180deg,_#020617_0%,_#0f172a_45%,_#111827_100%)] text-slate-100">
+    <main class="mx-auto w-full max-w-7xl px-4 py-6 pb-28 sm:px-6 sm:pb-8 lg:px-8 lg:py-8 lg:pb-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>
